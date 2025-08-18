@@ -16,7 +16,7 @@ import Footer from '@/components/Footer';
 
 // Import simple image background for testing
 import SimpleImageBackground from '@/components/SimpleImageBackground';
-import SimpleTestBackground from '@/components/SimpleTestBackground';
+import SimpleTestBackground, { VirtualExhibitionLink } from '@/components/SimpleTestBackground';
 
 // Dynamic import for WebGL to avoid SSR issues (fallback)
 const WebGLBackground = dynamic(() => import('@/components/WebGLBackground'), {
@@ -68,6 +68,9 @@ export default function Home() {
       
       {/* Modals will be rendered here via Portal */}
       <div id="modal-root" />
+      
+      {/* Virtual Exhibition Link - completely separate from background layers */}
+      <VirtualExhibitionLink />
     </main>
   );
 }

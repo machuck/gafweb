@@ -10,7 +10,7 @@ export default function SimpleTestBackground() {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden bg-black">
+    <div className="fixed inset-0 -z-10 overflow-hidden bg-black pointer-events-none">
       {/* Base prominent layer - increased opacity */}
       <motion.div 
         className="absolute inset-0 bg-center bg-no-repeat bg-cover"
@@ -78,25 +78,44 @@ export default function SimpleTestBackground() {
         }}
       />
       
-      {/* Virtual Exhibition Gallery Link */}
-      <div className="fixed bottom-4 left-4 z-50">
-        <button 
-          onClick={() => alert('Virtual Exhibition Gallery coming soon!\n\nThe 3D gallery will be deployed as a separate site.\nFor now, you can run it locally from the MVP directory.')}
-          className="block bg-black/70 hover:bg-black/90 backdrop-blur-sm border border-gray-600/50 hover:border-gray-400 rounded-lg px-4 py-3 transition-all duration-300 group cursor-pointer"
-        >
-          <div className="flex items-center space-x-3">
+      {/* Virtual Exhibition Gallery Link - Move outside animated layers */}
+    </div>
+  );
+}
+
+// Virtual Exhibition Link - Completely separate from background layers
+export function VirtualExhibitionLink() {
+  return (
+    <div 
+      className="fixed bottom-4 right-4 z-[9999] pointer-events-auto"
+      style={{ 
+        position: 'fixed',
+        zIndex: 9999,
+        pointerEvents: 'auto'
+      }}
+    >
+      <a 
+        href="https://splendorous-paletas-5c377d.netlify.app/index.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative inline-block pointer-events-auto cursor-pointer group"
+        style={{ 
+          pointerEvents: 'auto',
+          cursor: 'pointer',
+          zIndex: 9999
+        }}
+      >
+        {/* Black background with rounded corners */}
+        <div className="bg-black bg-opacity-80 px-4 py-2 rounded-lg backdrop-blur-sm border border-green-500/30 hover:border-green-400/50 transition-all duration-300">
+          {/* Flashing green dot */}
+          <div className="flex items-center space-x-2">
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-            <div>
-              <div className="text-white text-sm font-medium group-hover:text-gray-100">
-                Virtual Exhibition
-              </div>
-              <div className="text-gray-400 text-xs group-hover:text-gray-300">
-                3D Gallery Experience →
-              </div>
-            </div>
+            <span className="text-white text-sm font-bold tracking-wide group-hover:text-green-400 transition-colors duration-300">
+              VIRTUAL GALLERY
+            </span>
           </div>
-        </button>
-      </div>
+        </div>
+      </a>
     </div>
   );
 }
