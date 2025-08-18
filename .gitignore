@@ -56,3 +56,6 @@ CLAUDE.md
 
 # Nested project folders
 gaf-website/
+
+# Generated files
+next-env.d.ts

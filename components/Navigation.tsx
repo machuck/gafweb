@@ -28,7 +28,7 @@ export default function Navigation() {
         >
           <button
             onClick={() => scrollToSection('hero')}
-            className="text-white font-bold text-xl tracking-wider hover:text-gray-300 transition-colors duration-300"
+            className="text-white font-teko-bold text-xl tracking-wider hover:text-gray-300 transition-colors duration-300"
           >
             GAF
           </button>

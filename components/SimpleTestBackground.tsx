@@ -11,13 +11,13 @@ export default function SimpleTestBackground() {
 
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden bg-black">
-      {/* Base prominent layer */}
+      {/* Base prominent layer - increased opacity */}
       <motion.div 
         className="absolute inset-0 bg-center bg-no-repeat bg-cover"
         style={{
           backgroundImage: 'url(/artworks/xie-caomin-spiral.webp)',
-          opacity: 0.85,
-          filter: 'contrast(1.3) brightness(0.8)',
+          opacity: 0.95, // Increased from 0.85
+          filter: 'contrast(1.3) brightness(0.9)', // Slightly brighter
           scale,
         }}
       />
@@ -30,8 +30,8 @@ export default function SimpleTestBackground() {
         style={{
           backgroundImage: 'url(/artworks/xie-caomin-spiral.webp)',
           backgroundSize: '110% 110%',
-          opacity: 0.35,
-          filter: 'contrast(1.4) brightness(0.6) sepia(100%) saturate(200%) hue-rotate(350deg)',
+          opacity: 0.45, // Increased from 0.35
+          filter: 'contrast(1.4) brightness(0.7) sepia(100%) saturate(200%) hue-rotate(350deg)', // Brighter
           mixBlendMode: 'multiply',
         }}
       />
@@ -44,8 +44,8 @@ export default function SimpleTestBackground() {
         style={{
           backgroundImage: 'url(/artworks/xie-caomin-spiral.webp)',
           backgroundSize: '130% 130%',
-          opacity: 0.25,
-          filter: 'contrast(1.5) brightness(0.5) sepia(100%) saturate(200%) hue-rotate(180deg)',
+          opacity: 0.35, // Increased from 0.25
+          filter: 'contrast(1.5) brightness(0.6) sepia(100%) saturate(200%) hue-rotate(180deg)', // Brighter
           mixBlendMode: 'overlay',
         }}
       />
@@ -54,7 +54,7 @@ export default function SimpleTestBackground() {
       <motion.div
         style={{ 
           rotate,
-          opacity: useTransform(scrollYProgress, [0, 1], [0.15, 0.4])
+          opacity: useTransform(scrollYProgress, [0, 1], [0.2, 0.5]) // Increased from 0.15, 0.4
         }}
         className="absolute inset-0 bg-center bg-no-repeat bg-cover"
       >
@@ -64,17 +64,17 @@ export default function SimpleTestBackground() {
             backgroundImage: 'url(/artworks/xie-caomin-spiral.webp)',
             backgroundSize: '160% 160%',
             backgroundPosition: 'center',
-            filter: 'invert(0.1) contrast(1.8) brightness(0.4)',
+            filter: 'invert(0.1) contrast(1.8) brightness(0.5)', // Brighter
             mixBlendMode: 'color-dodge',
           }}
         />
       </motion.div>
       
-      {/* Subtle vignette */}
+      {/* Reduced vignette for more background visibility */}
       <div 
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0.5) 100%)'
+          background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.1) 75%, rgba(0,0,0,0.3) 100%)' // Reduced darkness
         }}
       />
       
