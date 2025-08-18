@@ -4,21 +4,21 @@
   --background: #ffffff;
   --foreground: #171717;
   
-  /* Philip Popoff's exact fonts */
-  --font-teko-light: var(--font-teko), "Arial Narrow", "Liberation Sans Narrow", sans-serif;
-  --font-teko-bold: var(--font-teko), "Arial Black", sans-serif;
-  --font-arimo: var(--font-arimo), Arial, sans-serif;
+  /* Standard narrow fonts - no external dependencies */
+  --font-narrow-light: "Arial Narrow", "Liberation Sans Narrow", "Helvetica Condensed", "DejaVu Sans Condensed", sans-serif;
+  --font-narrow-bold: Impact, "Arial Black", "Franklin Gothic Bold", "Helvetica Black", sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-arimo);
+  --font-sans: var(--font-narrow-light);
   
-  /* Custom font families matching Philip Popoff */
-  --font-teko-light: var(--font-teko-light);
-  --font-teko-bold: var(--font-teko-bold); 
-  --font-arimo: var(--font-arimo);
+  /* Standard font families */
+  --font-narrow-light: var(--font-narrow-light);
+  --font-narrow-bold: var(--font-narrow-bold); 
+  --font-body: var(--font-narrow-light);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,30 +31,30 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-arimo);
+  font-family: var(--font-narrow-light);
   font-weight: 400; /* Regular weight for body text */
 }
 
-/* Philip Popoff font utility classes */
-.font-teko-light {
-  font-family: var(--font-teko-light);
-  font-weight: 300; /* Teko light for condensed text */
+/* Standard narrow font utility classes */
+.font-narrow-light {
+  font-family: var(--font-narrow-light);
+  font-weight: 300; /* Light condensed text */
 }
 
-.font-teko-bold {
-  font-family: var(--font-teko-bold);
-  font-weight: 500; /* Teko medium for bold condensed titles */
+.font-narrow-bold {
+  font-family: var(--font-narrow-bold);
+  font-weight: 700; /* Bold condensed titles */
 }
 
-.font-arimo {
-  font-family: var(--font-arimo);
-  font-weight: 400; /* Arimo regular for body text */
+.font-body {
+  font-family: var(--font-body);
+  font-weight: 400; /* Regular body text */
 }
 
-/* Typography improvements - Philip Popoff style */
+/* Typography improvements - condensed style */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-teko-bold);
-  font-weight: 500; /* Teko medium weight */
+  font-family: var(--font-narrow-bold);
+  font-weight: 700; /* Bold narrow headings */
 }
 
 /* Smooth font rendering */

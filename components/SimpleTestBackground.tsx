@@ -78,9 +78,24 @@ export default function SimpleTestBackground() {
         }}
       />
       
-      {/* Debug info */}
-      <div className="fixed bottom-4 left-4 text-white text-xs bg-black/50 p-2 rounded z-50">
-        Background: TikTok-style red/turquoise rotating animations
+      {/* Virtual Exhibition Gallery Link */}
+      <div className="fixed bottom-4 left-4 z-50">
+        <a 
+          href="/MVP" 
+          className="block bg-black/70 hover:bg-black/90 backdrop-blur-sm border border-gray-600/50 hover:border-gray-400 rounded-lg px-4 py-3 transition-all duration-300 group"
+        >
+          <div className="flex items-center space-x-3">
+            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            <div>
+              <div className="text-white text-sm font-medium group-hover:text-gray-100">
+                Virtual Exhibition
+              </div>
+              <div className="text-gray-400 text-xs group-hover:text-gray-300">
+                3D Gallery Experience →
+              </div>
+            </div>
+          </div>
+        </a>
       </div>
     </div>
   );
