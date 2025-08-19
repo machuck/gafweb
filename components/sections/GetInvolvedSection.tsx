@@ -24,7 +24,7 @@ const involvementOptions = [
     subtitle: 'Join Our Team',
     description: 'Share your skills in arts, technology, education, or administration to help expand our reach.',
     action: 'Apply to Volunteer',
-    icon: '🤝',
+    icon: '❤️',
     benefits: [
       'Flexible scheduling',
       'Skills-based matching',
@@ -73,7 +73,7 @@ export default function GetInvolvedSection() {
           </p>
         </motion.div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
           {involvementOptions.map((option, index) => (
             <motion.div
               key={option.id}
@@ -82,16 +82,16 @@ export default function GetInvolvedSection() {
               transition={{ duration: 0.8, delay: index * 0.2 }}
               className="group"
             >
-              <div className="h-full bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-lg p-8 hover:border-gray-600 transition-all duration-300">
+              <div className="h-full bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-lg p-4 md:p-8 hover:border-gray-600 transition-all duration-300">
                 <div className="text-center mb-6">
                   <div className="text-4xl mb-4">{option.icon}</div>
-                  <h3 className="text-2xl font-light mb-2">{option.title}</h3>
+                  <h3 className="text-xl md:text-2xl font-light mb-2">{option.title}</h3>
                   <p className="text-gray-400 text-sm uppercase tracking-wider mb-4">
                     {option.subtitle}
                   </p>
                 </div>
                 
-                <p className="text-gray-300 leading-relaxed mb-6 text-center">
+                <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-6 text-center">
                   {option.description}
                 </p>
                 
@@ -130,9 +130,9 @@ export default function GetInvolvedSection() {
           transition={{ duration: 1, delay: 0.6 }}
           className="mt-16 text-center"
         >
-          <div className="bg-gradient-to-r from-gray-900/80 to-gray-800/80 backdrop-blur-sm border border-gray-700 rounded-lg p-8 max-w-4xl mx-auto">
-            <h3 className="text-3xl font-light mb-4">Ready to Get Started?</h3>
-            <p className="text-gray-300 leading-relaxed mb-6 max-w-2xl mx-auto">
+          <div className="bg-gradient-to-r from-gray-900/80 to-gray-800/80 backdrop-blur-sm border border-gray-700 rounded-lg p-4 md:p-8 max-w-4xl mx-auto">
+            <h3 className="text-2xl md:text-3xl font-light mb-4">Ready to Get Started?</h3>
+            <p className="text-gray-300 text-sm md:text-base leading-relaxed mb-6 max-w-2xl mx-auto">
               Whether you're an artist, technologist, educator, or simply passionate about 
               the intersection of arts and technology, there's a place for you at GAF.
             </p>
@@ -166,7 +166,7 @@ export default function GetInvolvedSection() {
           id="about"
           className="mt-16 max-w-2xl mx-auto text-center"
         >
-          <h3 className="text-2xl font-light mb-4">Stay Connected</h3>
+          <h3 className="text-xl md:text-2xl font-light mb-4">Stay Connected</h3>
           <p className="text-gray-400 mb-6">
             Get updates on exhibitions, workshops, and opportunities delivered to your inbox.
           </p>

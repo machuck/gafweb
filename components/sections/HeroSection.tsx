@@ -21,29 +21,29 @@ export default function HeroSection() {
     >
       <motion.div
         style={{ y, opacity }}
-        className="text-right z-10 pr-8 md:pr-16"
+        className="text-right z-10 pr-4 md:pr-8 lg:pr-16 max-w-full"
       >
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="text-6xl md:text-8xl font-narrow-light font-normal tracking-wider mb-4"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-narrow-light font-normal tracking-wider mb-2 md:mb-4"
         >
           GENERAL ARTS
         </motion.h1>
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.7 }}
-          className="text-6xl md:text-8xl font-narrow-light font-normal tracking-wider mb-8"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-8xl font-narrow-light font-normal tracking-wider mb-4 md:mb-8"
         >
           FOUNDATION
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
-          className="text-xl md:text-2xl font-narrow-light text-gray-300 tracking-wide"
+          className="text-base sm:text-lg md:text-xl lg:text-2xl font-narrow-light text-gray-300 tracking-wide"
         >
           Where Art Meets Technology
         </motion.p>

@@ -28,11 +28,22 @@
   }
 }
 
+html {
+  /* Prevent horizontal scrolling globally */
+  overflow-x: hidden;
+  width: 100%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-narrow-light);
   font-weight: 400; /* Regular weight for body text */
+  /* Mobile-first responsive fixes */
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
 }
 
 /* Standard narrow font utility classes */

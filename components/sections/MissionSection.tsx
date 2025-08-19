@@ -19,7 +19,7 @@ export default function MissionSection() {
         initial={{ opacity: 0, y: 50 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 1 }}
-        className="max-w-4xl text-center bg-black/30 backdrop-blur-sm border border-gray-800/50 rounded-lg p-8 md:p-12"
+        className="max-w-4xl text-right bg-black/30 backdrop-blur-sm border border-gray-800/50 rounded-lg p-8 md:p-12"
       >
         <h2 className="text-3xl md:text-5xl font-light leading-relaxed text-gray-100">
           Advancing arts through{' '}

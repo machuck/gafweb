@@ -105,12 +105,12 @@ export function VirtualExhibitionLink() {
           zIndex: 9999
         }}
       >
-        {/* Black background with rounded corners */}
-        <div className="bg-black bg-opacity-80 px-4 py-2 rounded-lg backdrop-blur-sm border border-green-500/30 hover:border-green-400/50 transition-all duration-300">
+        {/* Black background with rounded corners - Mobile-optimized touch target */}
+        <div className="bg-black bg-opacity-80 px-3 py-3 md:px-4 md:py-2 rounded-lg backdrop-blur-sm border border-green-500/30 hover:border-green-400/50 transition-all duration-300 min-w-[44px] min-h-[44px] flex items-center justify-center">
           {/* Flashing green dot */}
           <div className="flex items-center space-x-2">
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-            <span className="text-white text-sm font-bold tracking-wide group-hover:text-green-400 transition-colors duration-300">
+            <div className="w-2 h-2 md:w-2 md:h-2 bg-green-400 rounded-full animate-pulse"></div>
+            <span className="text-white text-xs md:text-sm font-bold tracking-wide group-hover:text-green-400 transition-colors duration-300 whitespace-nowrap">
               VIRTUAL GALLERY
             </span>
           </div>

@@ -74,11 +74,11 @@ export default function ProgramsSection() {
               <div className="h-80 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-lg p-8 hover:border-gray-600 transition-all duration-300 cursor-pointer">
                 <div className="flex flex-col h-full">
                   <div className="flex-grow">
-                    <h3 className="text-2xl font-light mb-2">{program.title}</h3>
-                    <p className="text-gray-400 text-sm mb-4 uppercase tracking-wider">
+                    <h3 className="text-xl md:text-2xl font-light mb-2">{program.title}</h3>
+                    <p className="text-gray-400 text-sm md:text-sm mb-4 uppercase tracking-wider">
                       {program.subtitle}
                     </p>
-                    <p className="text-gray-300 mb-6 leading-relaxed">
+                    <p className="text-gray-300 text-sm md:text-base mb-6 leading-relaxed">
                       {program.description}
                     </p>
                   </div>

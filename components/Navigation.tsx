@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import Link from 'next/link';
 
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -19,16 +18,16 @@ export default function Navigation() {
     <>
       {/* Corner-positioned Navigation inspired by Philip Popoff */}
       <nav className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-        {/* Logo - Top Left */}
+        {/* Logo - Top Left (Mobile-optimized) */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="absolute top-6 left-6 pointer-events-auto"
+          className="absolute top-4 left-4 md:top-6 md:left-6 pointer-events-auto"
         >
           <button
             onClick={() => scrollToSection('hero')}
-            className="text-white font-narrow-bold text-xl tracking-wider hover:text-gray-300 transition-colors duration-300"
+            className="text-white font-narrow-bold text-lg md:text-xl tracking-wider hover:text-gray-300 transition-colors duration-300 p-2 -m-2"
           >
             GAF
           </button>
@@ -41,6 +40,12 @@ export default function Navigation() {
           transition={{ duration: 1, delay: 0.7 }}
           className="absolute top-6 right-6 pointer-events-auto hidden md:flex space-x-8"
         >
+          <button
+            onClick={() => scrollToSection('mission')}
+            className="text-gray-300 hover:text-white transition-colors duration-300 text-sm tracking-wide"
+          >
+            [mission]
+          </button>
           <button
             onClick={() => scrollToSection('programs')}
             className="text-gray-300 hover:text-white transition-colors duration-300 text-sm tracking-wide"
@@ -61,26 +66,6 @@ export default function Navigation() {
           </button>
         </motion.div>
 
-        {/* External Links - Bottom Left */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.9 }}
-          className="absolute bottom-6 left-6 pointer-events-auto hidden md:flex flex-col space-y-2"
-        >
-          <Link
-            href="/AIarts"
-            className="text-gray-300 hover:text-white transition-colors duration-300 text-sm tracking-wide"
-          >
-            [aiarts]
-          </Link>
-          <Link
-            href="/MVP"
-            className="text-gray-300 hover:text-white transition-colors duration-300 text-sm tracking-wide"
-          >
-            [gallery3d]
-          </Link>
-        </motion.div>
 
         {/* CTA Buttons - Bottom Right */}
         <motion.div
@@ -103,16 +88,16 @@ export default function Navigation() {
           </button>
         </motion.div>
 
-        {/* Mobile menu button - Top Right on mobile */}
+        {/* Mobile menu button - Top Right on mobile (Touch-optimized) */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="absolute top-6 right-6 pointer-events-auto md:hidden"
+          className="absolute top-4 right-4 pointer-events-auto md:hidden"
         >
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-gray-300 hover:text-white transition-colors duration-300 text-sm tracking-wide"
+            className="text-gray-300 hover:text-white transition-colors duration-300 text-sm tracking-wide p-2 -m-2 min-w-[44px] min-h-[44px] flex items-center justify-center"
           >
             [{mobileMenuOpen ? 'close' : 'menu'}]
           </button>
@@ -128,6 +113,12 @@ export default function Navigation() {
           className="fixed inset-0 z-40 bg-black/95 backdrop-blur-md md:hidden pointer-events-auto"
         >
           <div className="flex flex-col items-center justify-center h-full space-y-8">
+            <button
+              onClick={() => scrollToSection('mission')}
+              className="text-white text-xl font-light tracking-wide"
+            >
+              [mission]
+            </button>
             <button
               onClick={() => scrollToSection('programs')}
               className="text-white text-xl font-light tracking-wide"
@@ -146,18 +137,6 @@ export default function Navigation() {
             >
               [about]
             </button>
-            <Link
-              href="/AIarts"
-              className="text-white text-xl font-light tracking-wide"
-            >
-              [aiarts]
-            </Link>
-            <Link
-              href="/MVP"
-              className="text-white text-xl font-light tracking-wide"
-            >
-              [gallery3d]
-            </Link>
             <button
               onClick={() => {/* Open donation modal */}}
               className="text-white text-xl font-light tracking-wide mt-8"
